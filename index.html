@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Character Counter</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#74ebd5,#9face6);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            background:white;
+            width:500px;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+
+        .Prabhu{
+            color:brown;
+            margin-bottom:10px;
+            font-size:30px;
+        }
+
+        h3{
+            color:#555;
+            margin-bottom:20px;
+        }
+
+        textarea{
+            width:100%;
+            height:150px;
+            padding:15px;
+            font-size:16px;
+            border:2px solid #9face6;
+            border-radius:12px;
+            outline:none;
+            resize:none;
+            transition:0.3s;
+        }
+
+        textarea:focus{
+            border-color:#4a6cf7;
+            box-shadow:0 0 10px rgba(74,108,247,0.4);
+        }
+
+        #counter{
+            margin-top:15px;
+            font-size:18px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        #warning{
+            margin-top:10px;
+            font-size:16px;
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 class="Prabhu">Message Box</h2>
+
+    <h3>200 Characters Maximum</h3>
+
+    <textarea id="message" maxlength="200" placeholder="Type your message here..."></textarea>
+
+    <div id="counter">0/200 characters (200 remaining)</div>
+
+    <div id="warning"></div>
+
+</div>
+
+<script>
+const textarea=document.getElementById("message");
+const counter=document.getElementById("counter");
+const warning=document.getElementById("warning");
+
+textarea.addEventListener("input",function(){
+
+    let count=textarea.value.length;
+    let remaining=200-count;
+
+    counter.textContent=count+"/200 characters ("+remaining+" remaining)";
+
+    if(count>=200){
+        warning.textContent="Character limit reached!";
+    }
+    else{
+        warning.textContent="";
+    }
+
+});
+</script>
+
+</body>
+</html>
